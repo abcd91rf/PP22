@@ -17,6 +17,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #setup{flex:1;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
 .setup-card{background:var(--panel);border:1px solid var(--border);border-radius:28px;padding:28px 24px;width:100%;max-width:460px;box-shadow:0 24px 70px rgba(60,40,160,.22);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 .setup-card h1{margin:0 0 4px;font-size:26px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.setup-card h3{margin:0 0 12px;font-size:19px;font-weight:800}
 .setup-card p.sub{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.8}
 .field{margin-bottom:12px}
 .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
@@ -39,18 +40,12 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .code-box .row{display:flex;gap:8px;margin-top:6px}
 .code-box .row button{flex:1;padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;background:var(--grad);color:#fff}
 .code-box .row button.ghost{background:rgba(127,120,200,.14);color:var(--text)}
-#savedBox{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.35);border-radius:14px;padding:12px;margin-bottom:12px;display:flex;align-items:center;gap:10px;font-size:13px}
-#savedBox .ico{font-size:20px}
-#savedBox .info{flex:1;min-width:0}
-#savedBox .info b{display:block;font-size:14px}
-#savedBox .info span{color:var(--muted);font-size:12px}
-#savedBox button{padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;background:var(--grad);color:#fff}
 #chat{flex:1;display:none;flex-direction:column;height:100%;overflow:hidden}
 #chat.active{display:flex}
 .topbar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--border);position:relative;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 4px 24px rgba(60,40,160,.08)}
 .avatar{width:40px;height:40px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;box-shadow:0 0 0 3px rgba(124,92,255,.22)}
 .peer-info{flex:1;min-width:0}
-.peer-name{font-weight:700;font-size:16px}
+.peer-name{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .peer-status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
 .dot{width:8px;height:8px;border-radius:50%;background:#9ca3af;display:inline-block}
 .dot.online{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.22),0 0 10px rgba(34,197,94,.7)}
@@ -58,7 +53,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .icon-btn{background:transparent;border:none;cursor:pointer;color:var(--muted);padding:8px;border-radius:12px;font-size:18px;line-height:1;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center}
 .icon-btn:hover{background:rgba(127,120,200,.16);color:var(--text)}
 .icon-btn.call{color:#22c55e}
-.menu{position:absolute;top:56px;left:12px;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:8px;z-index:60;min-width:220px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.menu{position:absolute;top:56px;left:12px;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:8px;z-index:60;min-width:230px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 .menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:10px 12px;border:none;background:transparent;color:var(--text);font-size:14px;cursor:pointer;border-radius:10px;font-family:inherit;font-weight:500}
 .menu button:hover{background:rgba(127,120,200,.14)}
 .menu button.danger{color:var(--danger)}
@@ -76,6 +71,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .ticks{font-size:12px;letter-spacing:-2px}
 .ticks.read{color:var(--read);font-weight:700}
 .msg img{max-width:100%;border-radius:8px;display:block;margin:4px 0;cursor:pointer}
+.msg .sender{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:2px}
 .file-card{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.05);border-radius:8px;padding:8px 10px;margin:4px 0;min-width:200px;cursor:pointer;text-decoration:none;color:inherit}
 .msg.me .file-card{background:rgba(255,255,255,.16)}
 .file-card.unavailable{opacity:.55;cursor:not-allowed}
@@ -115,7 +111,8 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #lightbox img{max-width:92%;max-height:92%;border-radius:8px}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:rgba(20,16,44,.92);border:1px solid rgba(160,150,255,.25);color:#fff;padding:10px 18px;border-radius:14px;font-size:14px;opacity:0;transition:all .3s;z-index:300;pointer-events:none;max-width:80vw;text-align:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.call-modal{position:fixed;inset:0;background:rgba(8,6,20,.62);display:flex;align-items:center;justify-content:center;z-index:150;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.call-modal{position:fixed;inset:0;background:rgba(8,6,20,.62);display:flex;align-items:center;justify-content:center;z-index:150;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:16px}
+#inviteModal .setup-card{max-height:90dvh;overflow:auto}
 .call-overlay{position:fixed;inset:0;background:radial-gradient(700px 480px at 18% 8%,rgba(124,92,255,.50),transparent 62%),radial-gradient(640px 480px at 90% 92%,rgba(20,184,230,.38),transparent 62%),#07060f;display:flex;align-items:center;justify-content:center;z-index:160;color:#fff}
 .call-card{background:var(--panel);border:1px solid var(--border);border-radius:32px;padding:34px 26px;width:min(92vw,330px);text-align:center;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
 .call-overlay .call-card{background:transparent;border:none;color:#fff;box-shadow:none}
@@ -137,7 +134,6 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .local-video{display:none}
 .call-overlay.video .local-video:not(.hidden){display:block;position:absolute;z-index:3;top:calc(78px + env(safe-area-inset-top));left:14px;width:104px;height:146px;object-fit:cover;border-radius:20px;border:2px solid rgba(255,255,255,.4);box-shadow:0 10px 30px rgba(0,0,0,.5);background:#111}
 .local-video.mirror{transform:scaleX(-1)}
-.msg .sender{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:2px}
 #errorBox{position:fixed;top:12px;right:12px;left:12px;background:#fee;border:2px solid #ef4444;border-radius:12px;padding:12px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#7f1d1d;z-index:9999;max-height:40vh;overflow:auto;direction:ltr;text-align:left;white-space:pre-wrap;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -152,15 +148,6 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h1>💬 پیام‌رسان P2P</h1>
     <p class="sub">بدون سرور، بدون ذخیره‌سازی ابری. یک‌بار کد را رد و بدل کن، بعد خودکار وصل می‌شود.</p>
 
-    <div id="savedBox" class="hidden">
-      <span class="ico">🔗</span>
-      <div class="info">
-        <b id="savedName">—</b>
-        <span id="savedDesc">اتصال قبلی ذخیره شده</span>
-      </div>
-      <button id="reconnectBtn">اتصال مجدد</button>
-    </div>
-
     <div class="field">
       <label>نام نمایشی شما</label>
       <input id="nameInput" maxlength="20" placeholder="مثلاً: علی">
@@ -172,7 +159,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
     <!-- HOST FLOW -->
     <div id="hostFlow" class="step-panel hidden">
-      <div class="banner">۱) این کد را برای دوستت بفرست. او کد پاسخ را به تو می‌دهد.</div>
+      <div class="banner">۱) این کد دعوت را برای دوستت بفرست. او کد پاسخ را به تو می‌دهد.</div>
       <div class="code-box">
         <textarea id="hostOffer" readonly></textarea>
         <div class="row">
@@ -182,7 +169,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       </div>
       <div class="banner">۲) کد پاسخ دوستت را اینجا بچسبان:</div>
       <div class="field">
-        <textarea id="hostAnswerIn" placeholder="P2P1:..."></textarea>
+        <textarea id="hostAnswerIn" placeholder="P2P2:..."></textarea>
       </div>
       <button id="hostConnectBtn" class="btn primary">اتصال</button>
       <button id="hostBackBtn" class="btn ghost" style="margin-top:8px">بازگشت</button>
@@ -190,9 +177,9 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
     <!-- GUEST FLOW -->
     <div id="guestFlow" class="step-panel hidden">
-      <div class="banner">۱) کد میزبان را اینجا بچسبان:</div>
+      <div class="banner">۱) کد دعوت میزبان را اینجا بچسبان:</div>
       <div class="field">
-        <textarea id="guestOfferIn" placeholder="P2P1:..."></textarea>
+        <textarea id="guestOfferIn" placeholder="P2P2:..."></textarea>
       </div>
       <button id="guestGenBtn" class="btn primary">ساخت کد پاسخ</button>
       <div id="guestAnswerBox" class="hidden" style="margin-top:10px">
@@ -228,6 +215,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <button class="icon-btn" id="leaveBtn" title="خروج">✕</button>
 
     <div id="menu" class="menu hidden">
+      <button data-action="invite" id="menuInvite">➕ دعوت عضو جدید</button>
       <button data-action="call">📞 تماس صوتی</button>
       <button data-action="videocall">📹 تماس تصویری</button>
       <button data-action="image">🖼️ ارسال تصویر</button>
@@ -258,6 +246,25 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <button class="send-btn" id="sendBtn" disabled>
       <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
     </button>
+  </div>
+</div>
+
+<!-- ========== INVITE MODAL (host, in chat) ========== -->
+<div id="inviteModal" class="call-modal hidden">
+  <div class="setup-card">
+    <h3>➕ دعوت عضو جدید</h3>
+    <div class="banner">۱) این کد دعوت را برای دوستت بفرست:</div>
+    <div class="code-box">
+      <textarea id="inviteOffer" readonly></textarea>
+      <div class="row">
+        <button id="inviteCopyOffer">📋 کپی کد</button>
+        <button id="inviteShareOffer" class="ghost">📤 اشتراک‌گذاری</button>
+      </div>
+    </div>
+    <div class="banner">۲) کد پاسخ دوستت را اینجا بچسبان:</div>
+    <div class="field"><textarea id="inviteAnswerIn" placeholder="P2P2:..."></textarea></div>
+    <button id="inviteConnect" class="btn primary">اتصال</button>
+    <button id="inviteClose" class="btn ghost" style="margin-top:8px">بستن</button>
   </div>
 </div>
 
@@ -296,14 +303,14 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <script>
 'use strict';
 
-// ================== SAFE STORAGE ==================
+/* ================= SAFE STORAGE ================= */
 function safeGet(k){ try{ return localStorage.getItem(k); }catch{ return null; } }
 function safeSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch{ return false; } }
 function safeRemove(k){ try{ localStorage.removeItem(k); }catch{} }
 function safeJSON(k){ try{ const r=safeGet(k); return r?JSON.parse(r):null; }catch{ return null; } }
 function safeJSONSet(k,obj){ try{ return safeSet(k, JSON.stringify(obj)); }catch{ return false; } }
 
-// ================== ERROR BOX ==================
+/* ================= ERROR BOX ================= */
 const errBox = document.getElementById('errorBox');
 function showError(msg){
   if(!errBox) return;
@@ -321,29 +328,30 @@ window.addEventListener('unhandledrejection', e => {
   console.error('unhandled:', e);
 });
 
-// ================== CONSTANTS ==================
+/* ================= CONSTANTS ================= */
 const ICE_CONFIG = {
   iceServers: [
     { urls: 'stun:stun.l.google.com:19302' },
     { urls: 'stun:stun1.l.google.com:19302' },
-    { urls: 'stun:global.stun.twilio.com:3478' },
+    { urls: 'stun:stun.cloudflare.com:3478' },
+    { urls: 'stun:stun.relay.metered.ca:80' },
     { urls: ['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],
       username: 'openrelayproject', credential: 'openrelayproject' }
   ]
 };
-const SDP_PREFIX = 'P2P1:';
+const SDP_PREFIX = 'P2P2';
+const ICE_WAIT_MS = 5000;
 const FILE_CHUNK = 16 * 1024;
 const FILE_INLINE_MAX = 512 * 1024;
 const FILE_MAX_SIZE = 50 * 1024 * 1024;
-const VIDEO_INLINE_MAX = 30 * 1024 * 1024;
 const VOICE_MAX_MS = 5 * 60 * 1000;
-const STORAGE_SESSION = 'p2p_session_v1';
-const STORAGE_HISTORY = 'p2p_history_';
+const STORAGE_HISTORY = 'p2p_history_v2';
 const STORAGE_NAME = 'p2p_name_v1';
 const STORAGE_THEME = 'p2p_theme_v1';
-const ICE_WAIT_MS = 2500;
+const DC_CHUNK_LIMIT = 48 * 1024;   // کاراکتر JSON در هر پیام دیتاچنل
+const DC_CHUNK_SIZE  = 32 * 1024;
 
-// ================== DOM ==================
+/* ================= DOM ================= */
 const $ = id => document.getElementById(id);
 const setupScreen = $('setup'), chatScreen = $('chat');
 const messagesEl = $('messages'), inputEl = $('input'), sendBtn = $('sendBtn');
@@ -355,27 +363,27 @@ const micBtn = $('micBtn'), recBar = $('recBar');
 const callModal = $('callModal'), callOverlay = $('callOverlay');
 const remoteAudioEl = $('remoteAudio'), callTimerEl = $('callTimer');
 const localVideoEl = $('localVideo'), remoteVideoEl = $('remoteVideo');
+const inviteModal = $('inviteModal');
 
-// ================== STATE ==================
+/* ================= STATE ================= */
+const myId = uid();                 // شناسه یکتای این تب
 let myName = 'من';
-let peerName = 'همتا';
+let peerName = 'همتا';              // فقط برای نمایش ۱-به-۱
 let isHost = false;
-let roomId = null;
 let messageHistory = [];
+let roomRoster = [];                // اسامی اعضا (برای مهمان از میزبان می‌آید)
+const conns = new Map();            // id -> PeerConn
+const pendingInvites = new Map();   // tag -> PeerConn (روی میزبان)
+let pendingGuestConn = null;        // روی مهمان
+
 let lastTypingSent = 0, typingTimeout = null, isComposing = false;
 const incomingFiles = new Map();
-const conns = new Map();
-let pendingHostConn = null;
 
-// recording
 let mediaRecorder = null, recChunks = [], recStream = null, recTimerInt = null, recStart = 0, recCancelled = false, recMime = '';
-// call
-let activeCall = null;
-let incomingCall = null;
-let localCallStream = null;
-let isMuted = false, camOn = true, isVideoCall = false;
+let activeCall = null, incomingCall = null, localCallStream = null;
+let isMuted = false, camOn = true;
 
-// ================== THEME (SAFE) ==================
+/* ================= THEME ================= */
 function applyTheme(t){
   document.body.dataset.theme = t;
   themeBtn.textContent = t==='dark'?'☀️':'🌙';
@@ -383,7 +391,8 @@ function applyTheme(t){
 }
 try{ applyTheme(safeGet(STORAGE_THEME) || 'light'); }catch(e){ console.warn('theme init:', e); }
 
-// ================== UTILS ==================
+/* ================= UTILS ================= */
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
 function toast(msg, ms=3000){
   if(!toastEl) return;
   toastEl.textContent = msg;
@@ -395,16 +404,30 @@ function fmtTime(ts){ const d=new Date(ts); return String(d.getHours()).padStart
 function fmtDate(ts){ const d=new Date(ts), t=new Date(); if(d.toDateString()===t.toDateString()) return 'امروز'; const y=new Date(t); y.setDate(t.getDate()-1); if(d.toDateString()===y.toDateString()) return 'دیروز'; return d.toLocaleDateString('fa-IR'); }
 function fmtSize(b){ if(b<1024) return b+' B'; if(b<1048576) return (b/1024).toFixed(1)+' KB'; if(b<1073741824) return (b/1048576).toFixed(2)+' MB'; return (b/1073741824).toFixed(2)+' GB'; }
 function fmtDur(ms){ const s=Math.max(0,Math.floor(ms/1000)); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
-function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
 function initials(n){ return (n||'?').trim().charAt(0).toUpperCase(); }
 function fileToDataURL(b){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(b); }); }
 function compressImage(file,maxDim=900,q=0.72){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement('canvas'); let {width,height}=img; if(width>height&&width>maxDim){height*=maxDim/width;width=maxDim;} else if(height>maxDim){width*=maxDim/height;height=maxDim;} c.width=width;c.height=height;c.getContext('2d').drawImage(img,0,0,width,height); res(c.toDataURL('image/jpeg',q)); }; img.onerror=rej; img.src=r.result; }; r.onerror=rej; r.readAsDataURL(file); }); }
-function fileIcon(mime,name){ if(!mime&&name){const e=name.split('.').pop().toLowerCase(); if(['jpg','jpeg','png','gif','webp','bmp','svg'].includes(e))return '🖼️'; if(['mp4','mov','avi','mkv','webm'].includes(e))return '🎬'; if(['mp3','wav','ogg','m4a','flac'].includes(e))return '🎵'; if(e==='pdf')return '📕'; if(['zip','rar','7z','tar','gz'].includes(e))return '🗜️'; return '📁';} if(mime.startsWith('image/'))return '🖼️'; if(mime.startsWith('video/'))return '🎬'; if(mime.startsWith('audio/'))return '🎵'; if(mime==='application/pdf')return '📕'; return '📁'; }
+function fileIcon(mime,name){
+  if(!mime&&name){const e=name.split('.').pop().toLowerCase();
+    if(['jpg','jpeg','png','gif','webp','bmp','svg'].includes(e))return '🖼️';
+    if(['mp4','mov','avi','mkv','webm'].includes(e))return '🎬';
+    if(['mp3','wav','ogg','m4a','flac'].includes(e))return '🎵';
+    if(e==='pdf')return '📕';
+    if(['zip','rar','7z','tar','gz'].includes(e))return '🗜️';
+    return '📁';}
+  if(mime.startsWith('image/'))return '🖼️';
+  if(mime.startsWith('video/'))return '🎬';
+  if(mime.startsWith('audio/'))return '🎵';
+  if(mime==='application/pdf')return '📕';
+  return '📁';
+}
 function openConns(){ return [...conns.values()].filter(c=>c.open); }
 function anyOpen(){ return openConns().length > 0; }
 function bcast(obj){ openConns().forEach(c=>{ try{ c.send(obj); }catch{} }); }
-function sendTo(id,obj){ const c = conns.get(id); if(c&&c.open){ try{ c.send(obj); }catch{} } }
-
+function relay(except, data){
+  if(!isHost) return;
+  openConns().forEach(c=>{ if(c===except) return; try{ c.send(data); }catch{} });
+}
 async function copyToClipboard(text){
   try{ if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); return true; } }catch{}
   try{
@@ -419,58 +442,113 @@ async function copyToClipboard(text){
   }catch{ return false; }
 }
 
-// ================== SOUND ==================
-let audioCtx = null;
-function beep(f=800,d=.12,v=.05){ try{ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); const o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.frequency.value=f; o.type='sine'; g.gain.value=v; o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+d); }catch{} }
-
-// ================== SDP ENCODE ==================
-function encodeSdp(sdp){
-  if(!sdp || typeof sdp !== 'object' || typeof sdp.sdp !== 'string'){
-    throw new Error('SDP نامعتبر برای encode');
+/* base64 helpers (برای چانک‌های فایل) */
+function abToB64(buf){
+  const bytes = new Uint8Array(buf);
+  let binary = '';
+  const chunk = 0x8000;
+  for(let i=0;i<bytes.length;i+=chunk){
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i+chunk));
   }
-  const obj = { t: sdp.type, s: sdp.sdp };
-  return SDP_PREFIX + btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+  return btoa(binary);
 }
-function decodeSdp(code){
-  if(!code) throw new Error('کد خالی');
-  if(typeof code === 'object' && code.sdp && code.type){ return { type: code.type, sdp: code.sdp }; }
+function b64ToBytes(b64){
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+/* ================= SOUND ================= */
+let audioCtx = null;
+function beep(f=800,d=.12,v=.05){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.frequency.value=f; o.type='sine'; g.gain.value=v;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime+d);
+  }catch{}
+}
+
+/* ================= SDP ENCODE / DECODE ================= */
+function encodeSdp(sdp, tag){
+  if(!sdp || typeof sdp.sdp !== 'string') throw new Error('SDP نامعتبر');
+  const obj = { t: sdp.type, s: sdp.sdp };
+  const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+  return SDP_PREFIX + ':' + (tag || '-') + ':' + b64;
+}
+function parseCode(code){
   if(typeof code !== 'string') throw new Error('کد نامعتبر');
   code = code.trim().replace(/\s+/g, '');
-  if(code.startsWith(SDP_PREFIX)) code = code.slice(SDP_PREFIX.length);
-  try{
-    const obj = JSON.parse(decodeURIComponent(escape(atob(code))));
-    if(!obj.t || !obj.s) throw new Error('ساختار نامعتبر');
-    return { type: obj.t, sdp: obj.s };
-  }catch(e){ throw new Error('کد نامعتبر است'); }
+  if(!code) throw new Error('کد خالی');
+  let tag = null;
+  if(code.startsWith(SDP_PREFIX + ':')){
+    const rest = code.slice(SDP_PREFIX.length + 1);
+    const i = rest.indexOf(':');
+    if(i < 0) throw new Error('کد نامعتبر است');
+    tag = rest.slice(0, i);
+    code = rest.slice(i + 1);
+  } else if(code.startsWith('P2P1:')){
+    code = code.slice(5);
+  }
+  let obj;
+  try{ obj = JSON.parse(decodeURIComponent(escape(atob(code)))); }
+  catch{ throw new Error('کد نامعتبر است'); }
+  if(!obj || !obj.t || typeof obj.s !== 'string') throw new Error('ساختار نامعتبر');
+  return { desc: { type: obj.t, sdp: obj.s }, tag: (tag && tag !== '-') ? tag : null };
 }
 
-// ================== PEER CONNECTION ==================
+/* ================= PEER CONNECTION ================= */
 class PeerConn {
-  constructor(id, name){
-    this.id = id || uid();
+  constructor(name){
+    this.id = uid();
     this.name = name || 'همتا';
     this.pc = null;
     this.dc = null;
     this.open = false;
     this.role = null;
+    this.peerId = null;
+    this._cands = [];
+    this._chunks = new Map();
   }
   async init(){
     this.pc = new RTCPeerConnection(ICE_CONFIG);
-    this.pc.onicecandidate = () => {};
+    this._cands = [];
+    this.pc.onicecandidate = e => {
+      if(e.candidate && e.candidate.candidate) this._cands.push(e.candidate);
+    };
     this.pc.onconnectionstatechange = () => {
       const s = this.pc.connectionState;
-      if(s==='failed' || s==='disconnected' || s==='closed'){
-        if(this.open){ this.open=false; onPeerClose(this); }
+      if((s==='failed' || s==='disconnected' || s==='closed') && this.open){
+        this.open = false;
+        onPeerClose(this);
       }
     };
     this.pc.ondatachannel = e => { this.dc = e.channel; this._setupDC(); };
   }
   _setupDC(){
-    this.dc.onopen = () => { this.open=true; onPeerOpen(this); };
-    this.dc.onclose = () => { if(this.open){ this.open=false; onPeerClose(this); } };
-    this.dc.onmessage = e => { try{ onPeerMessage(this, JSON.parse(e.data)); }catch(err){ console.warn('msg parse:', err); } };
+    this.dc.binaryType = 'arraybuffer';
+    this.dc.onopen = () => { this.open = true; onPeerOpen(this); };
+    this.dc.onclose = () => { if(this.open){ this.open = false; onPeerClose(this); } };
+    this.dc.onmessage = e => {
+      let data;
+      try{ data = JSON.parse(e.data); }catch(err){ return; }
+      if(data && data.__chunk){
+        let ent = this._chunks.get(data.__chunk);
+        if(!ent){ ent = { parts: new Array(data.t), got: 0 }; this._chunks.set(data.__chunk, ent); }
+        ent.parts[data.i] = data.d;
+        ent.got++;
+        if(ent.got === data.t){
+          this._chunks.delete(data.__chunk);
+          try{ onPeerMessage(this, JSON.parse(ent.parts.join(''))); }catch(err){ console.warn('msg parse:', err); }
+        }
+        return;
+      }
+      onPeerMessage(this, data);
+    };
   }
-  async createOffer(){
+  async createOffer(tag){
     await this.init();
     this.role = 'offerer';
     this.dc = this.pc.createDataChannel('chat', { ordered: true });
@@ -478,37 +556,54 @@ class PeerConn {
     const offer = await this.pc.createOffer();
     await this.pc.setLocalDescription(offer);
     await this._waitIce();
-    return encodeSdp(this.pc.localDescription);
+    return encodeSdp(this._localDescWithCandidates(), tag);
   }
-  async acceptOffer(code){
-    await this.init();
-    this.role = 'answerer';
-    this._offerFromHost = code;
-    const offer = decodeSdp(code);
-    await this.pc.setRemoteDescription(offer);
-    const answer = await this.pc.createAnswer();
-    await this.pc.setLocalDescription(answer);
-    await this._waitIce();
-    return encodeSdp(this.pc.localDescription);
+  _localDescWithCandidates(){
+    const d = this.pc.localDescription;
+    let sdp = d.sdp;
+    if(!/a=candidate:/.test(sdp)){
+      for(const c of this._cands){
+        if(!sdp.includes(c.candidate)) sdp += 'a=' + c.candidate + '\r\n';
+      }
+    }
+    return { type: d.type, sdp };
   }
-  async acceptAnswer(code){
-    this._lastAnswer = code;
-    const answer = decodeSdp(code);
-    await this.pc.setRemoteDescription(answer);
-  }
-  _waitIce(timeout=ICE_WAIT_MS){
-    return new Promise(resolve=>{
-      if(this.pc.iceGatheringState==='complete') return resolve();
-      const timer = setTimeout(resolve, timeout);
+  _waitIce(timeout = ICE_WAIT_MS){
+    return new Promise(resolve => {
+      if(this.pc.iceGatheringState === 'complete') return resolve();
+      let done = false;
+      const finish = () => {
+        if(done) return;
+        done = true;
+        clearTimeout(timer);
+        this.pc.onicegatheringstatechange = null;
+        resolve();
+      };
+      const timer = setTimeout(finish, timeout);
       this.pc.onicegatheringstatechange = () => {
-        if(this.pc.iceGatheringState==='complete'){ clearTimeout(timer); resolve(); }
+        if(this.pc.iceGatheringState === 'complete') finish();
       };
     });
   }
   send(data){
-    if(this.dc && this.dc.readyState==='open'){
-      try{ this.dc.send(JSON.stringify(data)); }catch{}
-    }
+    if(!this.dc || this.dc.readyState !== 'open') return false;
+    let json;
+    try{ json = JSON.stringify(data); }catch{ return false; }
+    try{
+      if(json.length <= DC_CHUNK_LIMIT){
+        this.dc.send(json);
+      } else {
+        const cid = uid();
+        const total = Math.ceil(json.length / DC_CHUNK_SIZE);
+        for(let i=0;i<total;i++){
+          this.dc.send(JSON.stringify({
+            __chunk: cid, i, t: total,
+            d: json.slice(i*DC_CHUNK_SIZE, (i+1)*DC_CHUNK_SIZE)
+          }));
+        }
+      }
+      return true;
+    }catch(e){ console.warn('send err:', e); return false; }
   }
   close(){
     try{ this.dc && this.dc.close(); }catch{}
@@ -517,92 +612,213 @@ class PeerConn {
   }
 }
 
-// ================== PEER EVENTS ==================
+/* ================= INVITE FLOW ================= */
+async function makeInvite(){
+  const tag = uid();
+  const conn = new PeerConn('عضو جدید');
+  const code = await conn.createOffer(tag);
+  pendingInvites.set(tag, conn);
+  return { conn, tag, code };
+}
+async function acceptInviteAnswer(answerCode){
+  const { desc, tag } = parseCode(answerCode);
+  if(desc.type !== 'answer') throw new Error('این کد، کد پاسخ نیست');
+  let conn = tag ? pendingInvites.get(tag) : null;
+  if(!conn && pendingInvites.size === 1) conn = [...pendingInvites.values()][0];
+  if(!conn) throw new Error('کد پاسخ با هیچ دعوتی مطابقت ندارد');
+  await conn.pc.setRemoteDescription(desc);
+  for(const [k,v] of pendingInvites) if(v === conn) pendingInvites.delete(k);
+  return conn;
+}
+async function guestBuildAnswer(offerCode){
+  const { desc, tag } = parseCode(offerCode);
+  if(desc.type !== 'offer') throw new Error('این کد، کد دعوت نیست');
+  const conn = new PeerConn('میزبان');
+  await conn.init();
+  conn.role = 'answerer';
+  await conn.pc.setRemoteDescription(desc);
+  const answer = await conn.pc.createAnswer();
+  await conn.pc.setLocalDescription(answer);
+  await conn._waitIce();
+  const answerCode = encodeSdp(conn._localDescWithCandidates(), tag);
+  return { conn, answerCode };
+}
+
+/* ================= PEER EVENTS ================= */
 function onPeerOpen(conn){
-  const id = conn.id;
-  const ex = conns.get(id);
-  if(ex && ex!==conn && ex.open){ try{ conn.close(); }catch{} return; }
-  conns.set(id, conn);
-  conn.send({ type: 'hello', name: myName });
+  if(conn.open && conns.has(conn.id)) return;
+  conns.set(conn.id, conn);
+  conn.send({ type: 'hello', id: myId, name: myName });
   beep(1000, .1, .05);
   enterChat();
   updateHeader();
   addSystem(`«${conn.name}» به چت پیوست`);
-  saveSession();
+  broadcastRoster();
+  updateMenuVisibility();
 }
 function onPeerClose(conn){
   const id = conn.id;
-  if(conns.get(id)===conn){
-    conns.delete(id);
-    addSystem(`«${conn.name}» از چت خارج شد`);
-    updateHeader();
-    if(conns.size===0){
-      setTimeout(()=>{ if(conns.size===0) leaveToSetup(); }, 1500);
-    }
+  if(conns.get(id) !== conn) return;
+  conns.delete(id);
+  addSystem(`«${conn.name}» از چت خارج شد`);
+  updateHeader();
+  broadcastRoster();
+  if(conns.size === 0){
+    setTimeout(()=>{ if(conns.size === 0) leaveToSetup(); }, 1500);
   }
 }
-// ↓↓↓ این تابع باید async باشد چون داخلش await دارد ↓↓↓
 async function onPeerMessage(conn, data){
-  if(!data || typeof data!=='object') return;
+  if(!data || typeof data !== 'object') return;
   switch(data.type){
     case 'hello': {
-      const nm = (data.name||'همتا').slice(0,20);
-      conn.name = nm;
-      peerName = nm;
+      conn.name = (data.name || 'همتا').slice(0, 20);
+      conn.peerId = data.id || null;
       updateHeader();
+      broadcastRoster();
+      return;
+    }
+    case 'roster': {
+      if(isHost) return;
+      roomRoster = Array.isArray(data.names) ? data.names.slice(0, 60) : [];
+      updateHeader();
+      renderAll();
       return;
     }
     case 'msg': {
-      const m = { id: data.id, from: 'them', fromId: conn.id, name: conn.name, ts: data.ts||Date.now(), type: data.kind||'text', text: data.text, data: data.data, status: 'received' };
+      if(data.senderId && data.senderId === myId) return;
+      const m = {
+        id: data.id || uid(),
+        from: 'them',
+        senderId: data.senderId || null,
+        name: data.senderName || conn.name,
+        ts: data.ts || Date.now(),
+        type: data.kind || 'text',
+        text: data.text,
+        data: data.data,
+        status: 'received'
+      };
       appendMessage(m);
       beep(650, .1, .06);
-      document.title = '● پیام جدید';
-      try{ conn.send({ type: 'ack', id: data.id }); if(!document.hidden) setTimeout(()=>conn.send({ type: 'read', id: data.id }), 200); }catch{}
+      if(document.hidden) document.title = '● پیام جدید';
+      try{
+        conn.send({ type: 'ack', id: m.id });
+        if(!document.hidden) setTimeout(()=>{ try{ conn.send({ type:'read', id: m.id }); }catch{} }, 200);
+      }catch{}
+      relay(conn, data);
       return;
     }
     case 'file-meta': {
-      incomingFiles.set(data.fileId, { meta: { name: data.name, size: data.size, mime: data.mime, total: data.total }, chunks: new Array(data.total), received: 0 });
+      incomingFiles.set(data.fileId, {
+        meta: { name: data.name, size: data.size, mime: data.mime, total: data.total },
+        chunks: new Array(data.total), received: 0
+      });
+      relay(conn, data);
       return;
     }
     case 'file-chunk': {
       const e = incomingFiles.get(data.fileId);
-      if(e){ e.chunks[data.index] = data.data; e.received++; }
+      if(e){
+        try{ e.chunks[data.index] = b64ToBytes(data.data); e.received++; }catch{}
+      }
+      relay(conn, data);
       return;
     }
     case 'file-end': {
+      relay(conn, data);
       const e = incomingFiles.get(data.fileId);
       if(!e) return;
+      incomingFiles.delete(data.fileId);
       try{
         const blob = new Blob(e.chunks, { type: e.meta.mime || 'application/octet-stream' });
         const url = URL.createObjectURL(blob);
         let dataURL = null;
         if(e.meta.size <= FILE_INLINE_MAX){ try{ dataURL = await fileToDataURL(blob); }catch{} }
-        const m = { id: data.fileId, from: 'them', fromId: conn.id, name: conn.name, ts: Date.now(), type: 'file', fileName: e.meta.name, fileSize: e.meta.size, mime: e.meta.mime, url, data: dataURL, status: 'received' };
+        const m = {
+          id: data.fileId, from: 'them',
+          senderId: conn.peerId || null,
+          name: conn.name,
+          ts: Date.now(), type: 'file',
+          fileName: e.meta.name, fileSize: e.meta.size, mime: e.meta.mime,
+          url, data: dataURL, status: 'received'
+        };
         appendMessage(m);
         beep(700, .1, .06);
-      }catch{ toast('خطا در دریافت فایل'); }
-      incomingFiles.delete(data.fileId);
+      }catch(err){ console.warn(err); toast('خطا در دریافت فایل'); }
       return;
     }
     case 'ack': updateMessageStatus(data.id, 'delivered'); return;
     case 'read': updateMessageStatus(data.id, 'read'); return;
     case 'typing': typingEl.classList.toggle('show', !!data.on); return;
-    case 'clear': messageHistory = []; renderAll(); saveHistory(); return;
-    // call signaling
+    case 'clear':
+      messageHistory = [];
+      renderAll();
+      saveHistory();
+      relay(conn, data);
+      return;
     case 'call-offer': handleCallOffer(conn, data); return;
     case 'call-answer': handleCallAnswer(conn, data); return;
     case 'call-ice': handleCallIce(conn, data); return;
     case 'call-end': if(activeCall){ endActiveCall(null); } return;
-    case 'call-reject': if(activeCall){ endActiveCall('رد شد'); } incomingCall=null; callModal.classList.add('hidden'); return;
+    case 'call-reject':
+      if(activeCall){ endActiveCall('رد شد'); }
+      incomingCall = null; callModal.classList.add('hidden');
+      return;
   }
 }
 
-// ================== RENDERING ==================
+/* ================= ROSTER / HEADER ================= */
+function getRosterNames(){
+  if(isHost) return [myName, ...openConns().map(c=>c.name)];
+  if(roomRoster.length) return roomRoster;
+  return [myName, ...openConns().map(c=>c.name)];
+}
+function broadcastRoster(){
+  if(!isHost) return;
+  const names = [myName, ...openConns().map(c=>c.name)];
+  bcast({ type: 'roster', names });
+}
+function updateHeader(){
+  if(openConns().length === 0){
+    peerNameEl.textContent = 'منتظر اتصال...';
+    peerAvatarEl.textContent = '?';
+    statusDot.classList.remove('online'); statusDot.classList.add('offline');
+    statusText.textContent = 'آفلاین';
+    return;
+  }
+  const names = getRosterNames();
+  const others = names.filter(n => n !== myName);
+  if(names.length <= 2){
+    const nm = others[0] || 'همتا';
+    peerNameEl.textContent = nm;
+    peerAvatarEl.textContent = initials(nm);
+    peerName = nm;
+  } else {
+    peerNameEl.textContent = 'گروه · ' + names.length + ' نفر';
+    peerAvatarEl.textContent = '👥';
+    peerName = 'گروه';
+  }
+  statusDot.classList.add('online'); statusDot.classList.remove('offline');
+  statusText.textContent = names.length + ' نفر در اتاق';
+}
+function updateMenuVisibility(){
+  const mi = $('menuInvite');
+  if(mi) mi.style.display = isHost ? '' : 'none';
+}
+function showSenderNames(){ return getRosterNames().length > 2; }
+
+/* ================= RENDERING ================= */
 function renderMessage(msg, skip=false){
   const el = document.createElement('div');
   el.className = 'msg ' + (msg.system ? 'system' : (msg.from==='me' ? 'me' : 'them'));
   el.dataset.id = msg.id;
   if(skip) el.style.animation = 'none';
+
+  if(!msg.system && msg.from !== 'me' && msg.name && showSenderNames()){
+    const sn = document.createElement('div'); sn.className = 'sender';
+    sn.textContent = msg.name;
+    el.appendChild(sn);
+  }
+
   const content = document.createElement('div');
 
   if(msg.type==='image' && (msg.data||msg.url)){
@@ -623,7 +839,7 @@ function renderMessage(msg, skip=false){
       sz.textContent = fmtSize(msg.fileSize||0) + (msg.from==='me' && msg.progress===1 ? ' · ارسال شد' : '');
       wrap.appendChild(sz);
       content.appendChild(wrap);
-    } else if(url && isVideo && (msg.fileSize||0) <= VIDEO_INLINE_MAX){
+    } else if(url && isVideo){
       const wrap = document.createElement('div'); wrap.className = 'media-wrap';
       const video = document.createElement('video'); video.controls = true; video.preload = 'metadata'; video.src = url;
       video.className = 'video-msg'; video.playsInline = true;
@@ -646,11 +862,6 @@ function renderMessage(msg, skip=false){
     content.textContent = msg.text || '';
     content.style.whiteSpace = 'pre-wrap';
   }
-
-  if(!msg.system && msg.from==='them' && msg.name){
-    const sn = document.createElement('div'); sn.className = 'sender'; sn.textContent = msg.name;
-    el.appendChild(sn);
-  }
   el.appendChild(content);
 
   const meta = document.createElement('div'); meta.className = 'meta';
@@ -664,7 +875,14 @@ function renderMessage(msg, skip=false){
   el.appendChild(meta);
   messagesEl.insertBefore(el, typingEl);
 }
-function appendMessage(msg){ messageHistory.push(msg); renderMessage(msg); scrollToBottom(); saveHistory(); }
+function appendMessage(msg){
+  if(msg.id && messageHistory.some(m => m.id === msg.id)) return false;
+  messageHistory.push(msg);
+  renderMessage(msg);
+  scrollToBottom();
+  saveHistory();
+  return true;
+}
 function updateMessageStatus(id, status){
   const m = messageHistory.find(x=>x.id===id);
   if(!m || m.status===status) return;
@@ -681,7 +899,8 @@ function updateFileProgress(id, p){
   else el.textContent = fmtSize(m.fileSize||0) + ' · ' + Math.round(p*100) + '%';
 }
 function renderAll(){
-  messagesEl.innerHTML = ''; messagesEl.appendChild(typingEl);
+  messagesEl.innerHTML = '';
+  messagesEl.appendChild(typingEl);
   let lastDate = '';
   messageHistory.forEach(m=>{
     const d = fmtDate(m.ts);
@@ -690,13 +909,20 @@ function renderAll(){
   });
   scrollToBottom(true);
 }
-function scrollToBottom(instant=false){ requestAnimationFrame(()=>{ messagesEl.scrollTo({ top: messagesEl.scrollHeight, behavior: instant?'auto':'smooth' }); }); }
-function addSystem(text){ const m = { id: uid(), system: true, text, ts: Date.now() }; messageHistory.push(m); renderMessage(m); scrollToBottom(); saveHistory(); }
+function scrollToBottom(instant=false){
+  requestAnimationFrame(()=>{ messagesEl.scrollTo({ top: messagesEl.scrollHeight, behavior: instant?'auto':'smooth' }); });
+}
+function addSystem(text){
+  const m = { id: uid(), system: true, text, ts: Date.now() };
+  messageHistory.push(m);
+  renderMessage(m);
+  scrollToBottom();
+  saveHistory();
+}
 
-// ================== HISTORY ==================
-function historyKey(){ return STORAGE_HISTORY + (roomId || 'default'); }
+/* ================= HISTORY ================= */
 function saveHistory(){
-  const key = historyKey();
+  const key = STORAGE_HISTORY;
   const trimmed = messageHistory.slice(-200).map(m=>{ const x={...m}; delete x.url; return x; });
   if(safeJSONSet(key, trimmed)) return;
   const smaller = messageHistory.slice(-60).map(m=>{
@@ -706,19 +932,28 @@ function saveHistory(){
   });
   safeJSONSet(key, smaller);
 }
-function loadHistory(){ const r = safeJSON(historyKey()); return Array.isArray(r) ? r : []; }
+function loadHistory(){ const r = safeJSON(STORAGE_HISTORY); return Array.isArray(r) ? r : []; }
 
-// ================== TYPING ==================
+/* ================= TYPING ================= */
 inputEl.addEventListener('input', ()=>{ autoGrow(); sendBtn.disabled = inputEl.value.trim().length===0; notifyTyping(); });
 function autoGrow(){ inputEl.style.height='auto'; inputEl.style.height = Math.min(inputEl.scrollHeight, 120)+'px'; }
-function notifyTyping(){ if(!anyOpen()) return; const n = Date.now(); if(n-lastTypingSent>1500){ lastTypingSent=n; bcast({ type:'typing', on:true }); } clearTimeout(typingTimeout); typingTimeout = setTimeout(()=>bcast({ type:'typing', on:false }), 1800); }
+function notifyTyping(){
+  if(!anyOpen()) return;
+  const n = Date.now();
+  if(n-lastTypingSent>1500){ lastTypingSent=n; bcast({ type:'typing', on:true }); }
+  clearTimeout(typingTimeout);
+  typingTimeout = setTimeout(()=>bcast({ type:'typing', on:false }), 1800);
+}
 
-// ================== SENDING ==================
+/* ================= SENDING ================= */
 function sendMessage(payload){
   if(!anyOpen()){ toast('اتصال برقرار نیست'); return null; }
-  const m = { id: uid(), from: 'me', ts: Date.now(), status: 'sent', ...payload };
+  const m = { id: uid(), from: 'me', senderId: myId, name: myName, ts: Date.now(), status: 'sent', ...payload };
   appendMessage(m);
-  bcast({ type: 'msg', id: m.id, text: m.text, ts: m.ts, kind: m.type, data: m.data });
+  bcast({
+    type: 'msg', id: m.id, senderId: myId, senderName: myName,
+    ts: m.ts, kind: m.type, text: m.text, data: m.data
+  });
   return m;
 }
 function handleSend(){
@@ -731,7 +966,7 @@ inputEl.addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey && 
 inputEl.addEventListener('compositionstart', ()=>isComposing=true);
 inputEl.addEventListener('compositionend', ()=>isComposing=false);
 
-// ================== FILE SEND ==================
+/* ================= FILE SEND ================= */
 async function sendFile(file){
   if(!anyOpen()) return toast('اتصال برقرار نیست');
   if(file.size > FILE_MAX_SIZE) return toast('حداکثر حجم فایل ۵۰ مگابایت');
@@ -740,7 +975,11 @@ async function sendFile(file){
   const url = URL.createObjectURL(file);
   let dataURL = null;
   if(file.size <= FILE_INLINE_MAX){ try{ dataURL = await fileToDataURL(file); }catch{} }
-  const m = { id: fid, from: 'me', ts: Date.now(), status: 'sent', type: 'file', fileName: file.name, fileSize: file.size, mime, url, data: dataURL, progress: 0 };
+  const m = {
+    id: fid, from: 'me', senderId: myId, name: myName, ts: Date.now(),
+    status: 'sent', type: 'file', fileName: file.name, fileSize: file.size,
+    mime, url, data: dataURL, progress: 0
+  };
   appendMessage(m);
   try{
     const buf = await file.arrayBuffer();
@@ -748,7 +987,7 @@ async function sendFile(file){
     bcast({ type: 'file-meta', fileId: fid, name: file.name, size: file.size, mime, total });
     for(let i=0;i<total;i++){
       const s = i*FILE_CHUNK, e = Math.min(s+FILE_CHUNK, buf.byteLength);
-      bcast({ type: 'file-chunk', fileId: fid, index: i, data: buf.slice(s,e) });
+      bcast({ type: 'file-chunk', fileId: fid, index: i, data: abToB64(buf.slice(s,e)) });
       if(i%10===0 || i===total-1){ updateFileProgress(fid, (i+1)/total); await new Promise(r=>setTimeout(r,0)); }
     }
     bcast({ type: 'file-end', fileId: fid });
@@ -756,7 +995,7 @@ async function sendFile(file){
   }catch(e){ toast('خطا در ارسال: ' + e.message); }
 }
 
-// ================== FILE PICKER ==================
+/* ================= FILE PICKER ================= */
 function pickFileFiltered(accept){
   const input = document.createElement('input');
   input.type = 'file'; input.accept = accept || '*/*';
@@ -772,7 +1011,7 @@ function pickFileFiltered(accept){
 function pickFile(){ pickFileFiltered('*/*'); }
 $('attachBtn').onclick = pickFile;
 
-// ================== VOICE RECORDING ==================
+/* ================= VOICE RECORDING ================= */
 async function toggleRecording(){
   if(mediaRecorder){ stopRecording(false); return; }
   if(!anyOpen()) return toast('اتصال برقرار نیست');
@@ -814,25 +1053,14 @@ micBtn.onclick = toggleRecording;
 $('recCancel').onclick = ()=>stopRecording(true);
 $('recSend').onclick = ()=>stopRecording(false);
 
-// ================== HEADER ==================
-function setOnline(o){ statusDot.classList.toggle('online', o); statusDot.classList.toggle('offline', !o); statusText.textContent = o?'آنلاین':'آفلاین'; }
-function updateHeader(){
-  const n = conns.size;
-  const names = [...conns.values()].map(c=>c.name);
-  if(n===0){ peerNameEl.textContent = 'منتظر اتصال...'; peerAvatarEl.textContent = '?'; setOnline(false); statusText.textContent = 'آفلاین'; return; }
-  if(n===1){ peerNameEl.textContent = names[0] || 'همتا'; peerAvatarEl.textContent = initials(names[0]); }
-  else { peerNameEl.textContent = 'گروه · ' + names.join('، '); peerAvatarEl.textContent = '👥'; }
-  setOnline(true);
-  statusText.textContent = (n+1) + ' نفر در اتاق';
-}
-
-// ================== ENTER / LEAVE ==================
+/* ================= ENTER / LEAVE ================= */
 function enterChat(){
   if(chatScreen.classList.contains('active')) return;
   setupScreen.style.display = 'none';
   chatScreen.classList.add('active');
   messageHistory = loadHistory();
   renderAll();
+  updateMenuVisibility();
   inputEl.focus();
 }
 function leaveToSetup(){
@@ -840,116 +1068,22 @@ function leaveToSetup(){
   setupScreen.style.display = '';
   $('hostFlow').classList.add('hidden');
   $('guestFlow').classList.add('hidden');
-  messagesEl.innerHTML = ''; messagesEl.appendChild(typingEl);
+  inviteModal.classList.add('hidden');
+  messagesEl.innerHTML = '';
+  messagesEl.appendChild(typingEl);
   messageHistory = [];
-  pendingHostConn = null;
+  roomRoster = [];
+  pendingInvites.clear();
+  pendingGuestConn = null;
   updateHeader();
-  refreshSavedBox();
 }
 
-// ================== SESSION ==================
-function saveSession(){
-  const c = [...conns.values()][0];
-  if(!c) return;
-  const sess = {
-    roomId, peerName: c.name, isHost,
-    offerSdp: isHost ? c._lastOffer : c._offerFromHost,
-    answerSdp: c._lastAnswer,
-    ts: Date.now()
-  };
-  if(sess.offerSdp && sess.answerSdp){
-    safeJSONSet(STORAGE_SESSION, sess);
-  }
-}
-function loadSession(){ return safeJSON(STORAGE_SESSION); }
-function clearSession(){ safeRemove(STORAGE_SESSION); }
-
-function refreshSavedBox(){
-  const sess = loadSession();
-  if(sess && sess.peerName && sess.offerSdp && sess.answerSdp && (Date.now()-sess.ts < 30*24*3600*1000)){
-    $('savedBox').classList.remove('hidden');
-    $('savedName').textContent = sess.peerName;
-    $('savedDesc').textContent = (sess.isHost ? 'میزبان' : 'عضو') + ' · اتصال قبلی ذخیره شده';
-  } else {
-    $('savedBox').classList.add('hidden');
-  }
-}
-
-// ================== RECONNECT ==================
-async function tryReconnect(){
-  const sess = loadSession();
-  if(!sess){ toast('نشستی ذخیره نشده'); return; }
-  if(!sess.offerSdp || !sess.answerSdp){
-    toast('اطلاعات کافی نیست؛ کد را دستی رد و بدل کن');
-    if(sess.isHost) showHostFlowWithPrefill(sess);
-    else showGuestFlowWithPrefill(sess);
-    return;
-  }
-  toast('در حال اتصال خودکار...');
-  const conn = new PeerConn(uid(), sess.peerName);
-  conn.name = sess.peerName;
-  try{
-    await conn.init();
-    if(sess.isHost){
-      conn.role = 'offerer';
-      conn.dc = conn.pc.createDataChannel('chat', { ordered: true });
-      conn._setupDC();
-      await conn.pc.setLocalDescription(decodeSdp(sess.offerSdp));
-      await conn.pc.setRemoteDescription(decodeSdp(sess.answerSdp));
-      conn._lastOffer = sess.offerSdp;
-      conn._lastAnswer = sess.answerSdp;
-    } else {
-      conn.role = 'answerer';
-      await conn.pc.setRemoteDescription(decodeSdp(sess.offerSdp));
-      await conn.pc.setLocalDescription(decodeSdp(sess.answerSdp));
-      conn._lastAnswer = sess.answerSdp;
-      conn._offerFromHost = sess.offerSdp;
-    }
-    isHost = sess.isHost;
-    roomId = sess.roomId || 'room';
-    myName = (($('nameInput').value.trim() || safeGet(STORAGE_NAME) || 'من')).slice(0,20);
-    const ok = await new Promise(resolve=>{
-      let done = false;
-      const t = setTimeout(()=>{ if(!done){ done=true; resolve(false); } }, 10000);
-      conn.pc.onconnectionstatechange = () => {
-        const s = conn.pc.connectionState;
-        if(s==='connected'){ if(!done){ done=true; clearTimeout(t); resolve(true); } }
-        if(s==='failed' || s==='closed'){ if(!done){ done=true; clearTimeout(t); resolve(false); } }
-      };
-    });
-    if(ok){
-      toast('اتصال برقرار شد ✓');
-    } else {
-      try{ conn.close(); }catch{}
-      toast('اتصال خودکار ناموفق؛ کد دستی رد و بدل کن');
-      if(sess.isHost) showHostFlowWithPrefill(sess);
-      else showGuestFlowWithPrefill(sess);
-    }
-  }catch(e){
-    try{ conn.close(); }catch{}
-    toast('خطا: ' + e.message);
-    if(sess.isHost) showHostFlowWithPrefill(sess);
-    else showGuestFlowWithPrefill(sess);
-  }
-}
-function showHostFlowWithPrefill(sess){
-  $('hostFlow').classList.remove('hidden');
-  $('guestFlow').classList.add('hidden');
-  $('hostOffer').value = sess.offerSdp || '';
-}
-function showGuestFlowWithPrefill(sess){
-  $('guestFlow').classList.remove('hidden');
-  $('hostFlow').classList.add('hidden');
-  $('guestOfferIn').value = sess.offerSdp || '';
-}
-
-// ================== HOST FLOW ==================
+/* ================= HOST FLOW (setup) ================= */
 async function hostCreateRoom(){
   try{
     myName = (($('nameInput').value.trim()) || 'من').slice(0,20);
     safeSet(STORAGE_NAME, myName);
     isHost = true;
-    roomId = roomId || ('room-' + uid());
     $('hostBtn').disabled = true; $('guestBtn').disabled = true;
 
     $('hostFlow').classList.remove('hidden');
@@ -957,11 +1091,8 @@ async function hostCreateRoom(){
     $('hostOffer').value = 'در حال ساخت کد اتصال... لطفاً چند لحظه صبر کن';
     $('hostConnectBtn').disabled = true;
 
-    const conn = new PeerConn(uid(), 'مهمان');
-    const offer = await conn.createOffer();
-    conn._lastOffer = offer;
-    pendingHostConn = conn;
-    $('hostOffer').value = offer;
+    const { code } = await makeInvite();
+    $('hostOffer').value = code;
     $('hostConnectBtn').disabled = false;
     toast('کد ساخته شد ✓ آن را برای دوستت بفرست');
   }catch(e){
@@ -976,17 +1107,18 @@ async function hostCreateRoom(){
 async function hostAcceptAnswer(){
   const code = $('hostAnswerIn').value.trim();
   if(!code) return toast('کد پاسخ را وارد کن');
-  if(!pendingHostConn) return toast('کد میزبان را اول بساز');
   try{
     toast('در حال اتصال...');
-    await pendingHostConn.acceptAnswer(code);
+    await acceptInviteAnswer(code);
+    $('hostFlow').classList.add('hidden');
+    $('hostAnswerIn').value = '';
   }catch(e){
     console.error('acceptAnswer:', e);
     toast('کد نامعتبر: ' + e.message);
   }
 }
 
-// ================== GUEST FLOW ==================
+/* ================= GUEST FLOW ================= */
 function guestStartFlow(){
   myName = (($('nameInput').value.trim()) || 'من').slice(0,20);
   safeSet(STORAGE_NAME, myName);
@@ -1001,12 +1133,9 @@ async function guestGenerateAnswer(){
   try{
     $('guestAnswer').value = 'در حال ساخت کد پاسخ...';
     $('guestAnswerBox').classList.remove('hidden');
-    const conn = new PeerConn(uid(), 'میزبان');
-    const answer = await conn.acceptOffer(code);
-    conn._lastAnswer = answer;
-    conn._offerFromHost = code;
-    pendingHostConn = conn;
-    $('guestAnswer').value = answer;
+    const { conn, answerCode } = await guestBuildAnswer(code);
+    pendingGuestConn = conn;
+    $('guestAnswer').value = answerCode;
     toast('کد پاسخ ساخته شد ✓ برای میزبان بفرست');
   }catch(e){
     console.error('guestGenerateAnswer:', e);
@@ -1015,44 +1144,95 @@ async function guestGenerateAnswer(){
   }
 }
 
-// ================== UI EVENTS ==================
+/* ================= INVITE MODAL (host, in chat) ================= */
+async function openInviteModal(){
+  if(!isHost) return;
+  inviteModal.classList.remove('hidden');
+  $('inviteOffer').value = 'در حال ساخت کد...';
+  $('inviteAnswerIn').value = '';
+  $('inviteConnect').disabled = true;
+  try{
+    const { code } = await makeInvite();
+    $('inviteOffer').value = code;
+    $('inviteConnect').disabled = false;
+  }catch(e){
+    $('inviteOffer').value = 'خطا: ' + e.message;
+    toast('خطا در ساخت کد');
+  }
+}
+$('inviteClose').onclick = ()=> inviteModal.classList.add('hidden');
+$('inviteCopyOffer').onclick = async ()=>{ const ok = await copyToClipboard($('inviteOffer').value); toast(ok?'کد کپی شد ✓':'کپی نشد'); };
+$('inviteShareOffer').onclick = async ()=>{
+  if(navigator.share){ try{ await navigator.share({ title:'کد دعوت', text: $('inviteOffer').value }); return; }catch(e){ if(e.name==='AbortError') return; } }
+  const ok = await copyToClipboard($('inviteOffer').value); toast(ok?'کد کپی شد ✓':'کپی نشد');
+};
+$('inviteConnect').onclick = async ()=>{
+  const code = $('inviteAnswerIn').value.trim();
+  if(!code) return toast('کد پاسخ را وارد کن');
+  try{
+    toast('در حال اتصال...');
+    await acceptInviteAnswer(code);
+    inviteModal.classList.add('hidden');
+    $('inviteAnswerIn').value = '';
+  }catch(e){ toast('کد نامعتبر: ' + e.message); }
+};
+
+/* ================= UI EVENTS ================= */
 $('hostBtn').onclick = hostCreateRoom;
 $('guestBtn').onclick = guestStartFlow;
-$('hostBackBtn').onclick = ()=>{ $('hostFlow').classList.add('hidden'); pendingHostConn=null; };
-$('guestBackBtn').onclick = ()=>{ $('guestFlow').classList.add('hidden'); $('guestAnswerBox').classList.add('hidden'); pendingHostConn=null; };
+$('hostBackBtn').onclick = ()=>{ $('hostFlow').classList.add('hidden'); };
+$('guestBackBtn').onclick = ()=>{ $('guestFlow').classList.add('hidden'); $('guestAnswerBox').classList.add('hidden'); };
 $('hostCopyOffer').onclick = async ()=>{ const ok = await copyToClipboard($('hostOffer').value); toast(ok?'کد کپی شد ✓':'کپی نشد — دستی انتخاب کن'); };
-$('hostShareOffer').onclick = async ()=>{ if(navigator.share){ try{ await navigator.share({ title:'کد اتصال', text: $('hostOffer').value }); return; }catch(e){ if(e.name==='AbortError') return; } } const ok = await copyToClipboard($('hostOffer').value); toast(ok?'کد کپی شد ✓':'کپی نشد'); };
+$('hostShareOffer').onclick = async ()=>{
+  if(navigator.share){ try{ await navigator.share({ title:'کد اتصال', text: $('hostOffer').value }); return; }catch(e){ if(e.name==='AbortError') return; } }
+  const ok = await copyToClipboard($('hostOffer').value); toast(ok?'کد کپی شد ✓':'کپی نشد');
+};
 $('hostConnectBtn').onclick = hostAcceptAnswer;
 $('guestGenBtn').onclick = guestGenerateAnswer;
-$('guestCopyAnswer').onclick = async ()=>{ const ok = await copyToClipboard($('guestAnswer').value); toast(ok?'کد کپی شد ✓':'کپی نشد — دستی انتخاب کن'); };
-$('guestShareAnswer').onclick = async ()=>{ if(navigator.share){ try{ await navigator.share({ title:'کد پاسخ', text: $('guestAnswer').value }); return; }catch(e){ if(e.name==='AbortError') return; } } const ok = await copyToClipboard($('guestAnswer').value); toast(ok?'کد کپی شد ✓':'کپی نشد'); };
-$('reconnectBtn').onclick = tryReconnect;
+$('guestCopyAnswer').onclick = async ()=>{ const ok = await copyToClipboard($('guestAnswer').value); toast(ok?'کد کپی شد ✓':'کپی نشد'); };
+$('guestShareAnswer').onclick = async ()=>{
+  if(navigator.share){ try{ await navigator.share({ title:'کد پاسخ', text: $('guestAnswer').value }); return; }catch(e){ if(e.name==='AbortError') return; } }
+  const ok = await copyToClipboard($('guestAnswer').value); toast(ok?'کد کپی شد ✓':'کپی نشد');
+};
 
-// ================== MENU / THEME ==================
+/* ================= MENU / THEME ================= */
 $('menuBtn').onclick = e => { e.stopPropagation(); menuEl.classList.toggle('hidden'); };
 document.addEventListener('click', e => { if(!menuEl.contains(e.target) && e.target!==$('menuBtn')) menuEl.classList.add('hidden'); });
 menuEl.addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return;
   menuEl.classList.add('hidden');
   const a = b.dataset.action;
-  if(a==='attach') pickFileFiltered('*/*');
+  if(a==='invite') openInviteModal();
+  else if(a==='attach') pickFileFiltered('*/*');
   else if(a==='image') pickFileFiltered('image/*');
   else if(a==='video') pickFileFiltered('video/*');
   else if(a==='call') startCall(false);
   else if(a==='videocall') startCall(true);
   else if(a==='export') exportChat();
   else if(a==='import') importChat();
-  else if(a==='clear'){ if(!confirm('همه پیام‌ها پاک شود؟')) return; messageHistory=[]; renderAll(); saveHistory(); bcast({ type:'clear' }); toast('پاک شد'); }
+  else if(a==='clear'){
+    if(!confirm('همه پیام‌ها پاک شود؟')) return;
+    messageHistory = []; renderAll(); saveHistory();
+    bcast({ type:'clear' });
+    toast('پاک شد');
+  }
 });
 themeBtn.onclick = () => applyTheme(document.body.dataset.theme==='dark'?'light':'dark');
 
-// ================== EXPORT / IMPORT ==================
+/* ================= EXPORT / IMPORT ================= */
 function exportChat(){
   if(!messageHistory.length) return toast('چیزی برای خروجی نیست');
-  const payload = { app:'p2p-chat', version:1, exportedAt: Date.now(), roomId, myName, peerName, messages: messageHistory.map(m=>{ const c={...m}; delete c.url; delete c.progress; if(c.status) c.status='sent'; return c; }) };
+  const payload = {
+    app:'p2p-chat', version:2, exportedAt: Date.now(),
+    myName, peerName,
+    messages: messageHistory.map(m=>{ const c={...m}; delete c.url; delete c.progress; if(c.status) c.status='sent'; return c; })
+  };
   const blob = new Blob([JSON.stringify(payload,null,2)], { type:'application/json' });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href = url; a.download = `chat-${roomId||'export'}-${new Date().toISOString().slice(0,10)}.json`; a.click();
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `chat-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
   setTimeout(()=>URL.revokeObjectURL(url), 1500);
   toast('خروجی گرفته شد ✓');
 }
@@ -1067,7 +1247,8 @@ function importChat(){
         if(!data || !Array.isArray(data.messages)) throw new Error('ساختار نامعتبر');
         if(messageHistory.length>0 && !confirm('چت فعلی جایگزین شود؟')) return;
         messageHistory = data.messages.map(m=>({ ...m, status: m.from==='me'?'sent':'received' }));
-        renderAll(); saveHistory(); toast(`${data.messages.length} پیام بازیابی شد ✓`);
+        renderAll(); saveHistory();
+        toast(`${data.messages.length} پیام بازیابی شد ✓`);
       }catch(e){ toast('فایل نامعتبر: ' + e.message); }
     };
     r.readAsText(f);
@@ -1075,7 +1256,7 @@ function importChat(){
   input.click();
 }
 
-// ================== CALLS ==================
+/* ================= CALLS ================= */
 function callBeep(){ beep(880,.16,.07); setTimeout(()=>beep(880,.16,.07),320); }
 function getMicStream(video){
   return navigator.mediaDevices.getUserMedia({
@@ -1087,30 +1268,28 @@ function startCall(video){
   video = video===true;
   if(!anyOpen()) return toast('اتصال برقرار نیست');
   if(activeCall) return toast('در تماس هستی');
-  startCallInternal(video, true);
+  startCallInternal(video);
 }
-async function startCallInternal(video, isOfferer){
+async function startCallInternal(video){
   const conn = openConns()[0]; if(!conn) return;
   let stream;
   try{ stream = await getMicStream(video); }
   catch{ return toast(video ? 'دسترسی به دوربین/میکروفون داده نشد' : 'دسترسی به میکروفون داده نشد'); }
   const pc = new RTCPeerConnection(ICE_CONFIG);
   stream.getTracks().forEach(t=>pc.addTrack(t, stream));
-  pc.onicecandidate = e => { if(e.candidate) conn.send({ type:'call-ice', candidate: e.candidate }); };
+  pc.onicecandidate = e => { if(e.candidate && e.candidate.candidate) conn.send({ type:'call-ice', candidate: e.candidate }); };
   pc.ontrack = e => {
     const rs = e.streams[0];
     if(video) remoteVideoEl.srcObject = rs; else remoteAudioEl.srcObject = rs;
   };
-  activeCall = { pc, stream, video, isOfferer };
-  showCallOverlay(video, isOfferer);
-  if(isOfferer){
-    const offer = await pc.createOffer();
-    await pc.setLocalDescription(offer);
-    conn.send({ type: 'call-offer', sdp: encodeSdp(pc.localDescription), video });
-  }
+  activeCall = { pc, stream, video, isOfferer: true, conn, timerInt: null };
+  showCallOverlay(video);
+  const offer = await pc.createOffer();
+  await pc.setLocalDescription(offer);
+  conn.send({ type: 'call-offer', sdp: encodeSdp(pc.localDescription), video });
 }
-function showCallOverlay(video, isOfferer){
-  const conn = openConns()[0];
+function showCallOverlay(video){
+  const conn = activeCall && activeCall.conn;
   $('activeCallName').textContent = conn ? conn.name : 'همتا';
   $('activeCallAvatar').textContent = conn ? initials(conn.name) : '?';
   callOverlay.classList.toggle('video', !!video);
@@ -1119,12 +1298,13 @@ function showCallOverlay(video, isOfferer){
   if(video && activeCall){ localVideoEl.srcObject = activeCall.stream; localVideoEl.classList.remove('hidden'); }
   else localVideoEl.classList.add('hidden');
   callTimerEl.textContent = '00:00';
-  if(!activeCall.timerInt){
+  if(activeCall && !activeCall.timerInt){
     const start = Date.now();
     activeCall.timerInt = setInterval(()=>{ callTimerEl.textContent = fmtDur(Date.now()-start); }, 500);
   }
   isMuted = false; camOn = true;
   $('muteBtn').textContent = '🎤';
+  $('muteBtn').classList.remove('muted');
 }
 async function handleCallOffer(conn, data){
   if(activeCall){ conn.send({ type: 'call-reject' }); return; }
@@ -1148,16 +1328,16 @@ async function acceptIncomingCall(){
   }
   const pc = new RTCPeerConnection(ICE_CONFIG);
   stream.getTracks().forEach(t=>pc.addTrack(t, stream));
-  pc.onicecandidate = e => { if(e.candidate) conn.send({ type:'call-ice', candidate: e.candidate }); };
+  pc.onicecandidate = e => { if(e.candidate && e.candidate.candidate) conn.send({ type:'call-ice', candidate: e.candidate }); };
   pc.ontrack = e => {
     const rs = e.streams[0];
     if(data.video) remoteVideoEl.srcObject = rs; else remoteAudioEl.srcObject = rs;
   };
-  await pc.setRemoteDescription(decodeSdp(data.sdp));
+  await pc.setRemoteDescription(parseCode(data.sdp).desc);
   const answer = await pc.createAnswer();
   await pc.setLocalDescription(answer);
-  activeCall = { pc, stream, video: data.video, isOfferer: false };
-  showCallOverlay(data.video, false);
+  activeCall = { pc, stream, video: data.video, isOfferer: false, conn, timerInt: null };
+  showCallOverlay(data.video);
   conn.send({ type:'call-answer', sdp: encodeSdp(pc.localDescription) });
 }
 function rejectIncomingCall(){
@@ -1166,7 +1346,7 @@ function rejectIncomingCall(){
 }
 async function handleCallAnswer(conn, data){
   if(!activeCall || !activeCall.isOfferer) return;
-  try{ await activeCall.pc.setRemoteDescription(decodeSdp(data.sdp)); }
+  try{ await activeCall.pc.setRemoteDescription(parseCode(data.sdp).desc); }
   catch(e){ toast('خطا در اتصال تماس: ' + e.message); endActiveCall(null); }
 }
 async function handleCallIce(conn, data){
@@ -1175,8 +1355,7 @@ async function handleCallIce(conn, data){
 }
 function endActiveCall(msg){
   if(!activeCall) return;
-  const conn = openConns()[0];
-  if(conn && activeCall.isOfferer) conn.send({ type:'call-end' });
+  try{ if(activeCall.isOfferer && activeCall.conn) activeCall.conn.send({ type:'call-end' }); }catch{}
   clearInterval(activeCall.timerInt);
   try{ activeCall.pc.close(); }catch{}
   try{ activeCall.stream.getTracks().forEach(t=>t.stop()); }catch{}
@@ -1206,13 +1385,14 @@ $('camBtn').onclick = ()=>{
 $('callBtn').onclick = ()=>startCall(false);
 $('videoCallBtn').onclick = ()=>startCall(true);
 
-// ================== LEAVE ==================
+/* ================= LEAVE ================= */
 $('leaveBtn').onclick = ()=>{
   if(!confirm('از چت خارج می‌شوی؟')) return;
   stopRecording(true);
   try{ endActiveCall(null); }catch{}
   conns.forEach(c=>{ try{ c.close(); }catch{} });
   conns.clear();
+  pendingInvites.clear();
   leaveToSetup();
 };
 window.addEventListener('beforeunload', ()=>{
@@ -1220,21 +1400,21 @@ window.addEventListener('beforeunload', ()=>{
   conns.forEach(c=>{ try{ c.close(); }catch{} });
 });
 
-// ================== BOOT ==================
+/* ================= BOOT ================= */
 (function boot(){
   try{
     const savedName = safeGet(STORAGE_NAME);
     if(savedName) $('nameInput').value = savedName;
     $('nameInput').addEventListener('change', e => safeSet(STORAGE_NAME, e.target.value));
-    refreshSavedBox();
     autoGrow();
+    updateHeader();
+    updateMenuVisibility();
     console.log('✓ boot complete');
   }catch(e){
     console.error('boot error:', e);
     showError('[boot] ' + (e && e.stack || e));
   }
 })();
-
 </script>
 </body>
 </html>
